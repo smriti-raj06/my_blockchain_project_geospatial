@@ -1,0 +1,28 @@
+import Web3 from "web3";
+import dotenv from "dotenv";
+import Persssist from "./abis/Persssist.json" assert { type: "json" };
+
+dotenv.config();
+
+async function main() {
+  // Connect to your Ethereum RPC (Infura, Alchemy, or Ganache/Hardhat local)
+  const web3 = new Web3(process.env.RPC_URL);
+
+  // Your deployed contract address (update in .env)
+  const contractAddress = process.env.CONTRACT_ADDRESS;
+
+  // Initialize contract
+  const contract = new web3.eth.Contract(Persssist.abi, contractAddress);
+
+  console.log("✅ Connected to contract at:", contractAddress);
+
+  // Call a simple read function to test
+  try {
+    const fileCount = await contract.methods.fileCount().call();
+    console.log("📂 Total files stored:", fileCount);
+  } catch (err) {
+    console.error("❌ Error calling contract method:", err);
+  }
+}
+
+main();
